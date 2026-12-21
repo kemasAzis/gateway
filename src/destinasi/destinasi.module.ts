@@ -1,6 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
-import { DestinasiController } from './destinasi.controller';
+// import { DestinasiController } from './destinasi.controller';
+// import { DestinasiControllerV2 } from './destinasi.controller';
+
+
+// Langkah 3: Daftarkan DestinasiControllerV2 di gateway/src/destinasi/destinasi.module.ts
+import { DestinasiController, DestinasiControllerV2 } from './destinasi.controller';
 
 @Module({
   imports: [
@@ -23,6 +28,6 @@ import { DestinasiController } from './destinasi.controller';
       },
     ]),
   ],
-  controllers: [DestinasiController],
+  controllers: [DestinasiController, DestinasiControllerV2],
 })
 export class DestinasiModule {}
